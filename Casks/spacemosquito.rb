@@ -3,11 +3,11 @@
 cask "spacemosquito" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.8.10"
-  sha256 arm:   "2fd2ea90918de964dc2a4fa39aa0976cf212f25ad12a7be14e0741544957d532",
-         intel: "ca1196a27a89715c6c0dd6438c6e2e7ba127f3ba3abf595638ace83072dae560"
+  version "0.9.0"
+  sha256 arm:   "5a3d676032d880033188fafc9c53c5525afd78ac931e374180c3c4c792344365",
+         intel: "fe4194406db611c5e49dc0289cff41468869bb04ace080e729eb0bccf58e8dbf"
 
-  url "https://github.com/infomosquitos/spacemosquito/releases/download/v#{version}/spacemosquito-darwin-#{arch}"
+  url "https://github.com/infomosquitos/spacemosquito/releases/download/v#{version}/spacemosquito-darwin-#{arch}.tar.gz"
   name "SpaceMosquito"
   desc "Confluence space scraper, indexer and local MCP search server"
   homepage "https://github.com/infomosquitos/spacemosquito"
@@ -18,14 +18,19 @@ cask "spacemosquito" do
   end
 
   depends_on :macos
+  # Semantic search model (bge-m3), installed once; app upgrades do not
+  # download it again (ADR-019).
+  depends_on cask: "infomosquitos/tap/spacemosquito-bge-m3-embeddings-model"
 
-  binary "spacemosquito-darwin-#{arch}", target: "spacemosquito"
+  # The archive also holds spacemosquito-embedder and lib/ (llama.cpp),
+  # found next to the resolved binary.
+  binary "spacemosquito"
 
-  # Release binaries are not notarized; drop the quarantine flag so
-  # Gatekeeper does not block the first run.
+  # Release binaries and libraries are not notarized; drop the quarantine
+  # flag so Gatekeeper does not block the first run.
   postflight_steps do
     run "/usr/bin/xattr",
-        args:           ["-d", "com.apple.quarantine", "{{staged_path}}/spacemosquito-darwin-#{arch}"],
+        args:           ["-dr", "com.apple.quarantine", "{{staged_path}}"],
         writable_paths: ["{{staged_path}}"],
         must_succeed:   false
   end
@@ -62,7 +67,12 @@ cask "spacemosquito" do
        (served by spacemosquito serve at http://localhost:56403/browse/;
        for a copy without the server: spacemosquito export-html ~/SpaceMosquito-export).
 
-    6. Optional: connect AI agents via MCP at http://127.0.0.1:56403/mcp
+    6. Search understands questions, not only keywords: serve embeds your
+       pages in the background (a few minutes for ~1,000 pages) with the
+       bge-m3 model installed alongside. Set embedder.provider: none in
+       ~/.spacemosquito/config.yaml for keyword search only.
+
+    7. Optional: connect AI agents via MCP at http://127.0.0.1:56403/mcp
        https://github.com/infomosquitos/spacemosquito/blob/main/docs/guides/configure-mcp.md
 
     `brew uninstall --zap spacemosquito` also deletes ~/.spacemosquito
