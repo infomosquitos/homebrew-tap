@@ -3,9 +3,9 @@
 cask "spacemosquito" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.9.2"
-  sha256 arm:   "d58974cec5ac4152945c8f5cc6a4da8fcd621df9a361acc52c3e36a24c1c70f8",
-         intel: "046c99d9cfa5b4a40c014cc77a2b5ba2a5be3b09a361c1abf6a0dd8ac6cbb385"
+  version "0.9.3"
+  sha256 arm:   "7b5e31d585e5b826a1c2bd89512797b1f9345326ce071d268269da72f8422b4c",
+         intel: "b9fdd83aa70c8d9f8d8df734910b7ce02dab5b1d83312c2f054a6519fbf7abe9"
 
   url "https://github.com/infomosquitos/spacemosquito/releases/download/v#{version}/spacemosquito-darwin-#{arch}.tar.gz"
   name "SpaceMosquito"
