@@ -3,9 +3,9 @@
 cask "spacemosquito" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.9.1"
-  sha256 arm:   "5c42e3c915f6aee4bc8092e903befc8a305af85a72c4958e3243b968c2424fb1",
-         intel: "65034d10618664a3d7a2d39ac4dc1e5ed47e103c453c3f076b9fff7b1cb15c64"
+  version "0.9.2"
+  sha256 arm:   "d58974cec5ac4152945c8f5cc6a4da8fcd621df9a361acc52c3e36a24c1c70f8",
+         intel: "046c99d9cfa5b4a40c014cc77a2b5ba2a5be3b09a361c1abf6a0dd8ac6cbb385"
 
   url "https://github.com/infomosquitos/spacemosquito/releases/download/v#{version}/spacemosquito-darwin-#{arch}.tar.gz"
   name "SpaceMosquito"
@@ -82,7 +82,7 @@ cask "spacemosquito" do
        pages in the background (about 10 minutes per ~1,000 pages) with the
        bge-m3 model downloaded at install (635 MB, once). If that download
        failed, run:
-         spacemosquito model install --dir "/share/spacemosquito/models"
+         spacemosquito model install --dir "#{HOMEBREW_PREFIX}/share/spacemosquito/models"
        Set embedder.provider: none in ~/.spacemosquito/config.yaml for
        keyword search only.
 
