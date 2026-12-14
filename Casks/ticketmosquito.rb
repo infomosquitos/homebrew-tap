@@ -3,9 +3,9 @@
 cask "ticketmosquito" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.2.1"
-  sha256 arm:   "89aaa1943aa0a62511f31432ae21cd53f4e32e368d94a9fff10998e8fe5ad60a",
-         intel: "b5315a953c4f385f44a34eb13d149457d1674a9b2199ae211aaba5884dfa4b6e"
+  version "0.2.2"
+  sha256 arm:   "6803ebc900a2b21fea7259b50410aeddee56fd6be6f3ca7abfafc192b0d5cc5c",
+         intel: "a4b0fe8fa72ecf012b88bbce9ac23f202eacbcc317796a16afc1af47d8ec4131"
 
   url "https://github.com/infomosquitos/ticketmosquito/releases/download/v#{version}/ticketmosquito-darwin-#{arch}"
   name "TicketMosquito"
